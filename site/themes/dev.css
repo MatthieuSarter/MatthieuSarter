@@ -1,0 +1,41 @@
+/* ⌨️ Dev — sober GitHub-like dark editor */
+[data-theme="dev"] {
+  --bg: #0d1117;
+  --paper: #0d1117;
+  --fg: #c9d1d9;
+  --muted: #6e7681;
+  --accent: #7ee787;
+  --link: #79c0ff;
+  --border: #30363d;
+  --radius: 4px;
+}
+
+[data-theme="dev"] body { font: 400 .95rem/1.75 "JetBrains Mono", ui-monospace, monospace; }
+
+[data-theme="dev"] .card {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding-top: 3.25rem;
+}
+[data-theme="dev"] .card::before {
+  content: "● ● ●   ~/README.md";
+  position: absolute; inset: 0 0 auto 0;
+  padding: .45rem 1rem;
+  font-size: .75rem;
+  color: var(--muted);
+  background: #161b22;
+  border-bottom: 1px solid var(--border);
+  border-radius: 6px 6px 0 0;
+}
+
+[data-theme="dev"] h1 { font-size: clamp(1.5rem, 4.5vw, 2rem); font-weight: 800; }
+[data-theme="dev"] h1::before { content: "# "; color: var(--accent); }
+[data-theme="dev"] h2 { font-size: 1.1rem; font-weight: 800; }
+[data-theme="dev"] h2::before { content: "## "; color: var(--accent); }
+[data-theme="dev"] strong { color: var(--link); }
+
+[data-theme="dev"] ul { gap: .35rem; }
+[data-theme="dev"] li { padding-left: 1.5rem; }
+[data-theme="dev"] li::before { content: "-"; color: var(--accent); position: absolute; left: 0; }
+
+[data-theme="dev"] a > img { border-radius: 3px; }

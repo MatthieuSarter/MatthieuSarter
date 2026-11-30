@@ -1,0 +1,69 @@
+/* 🇫🇷🇪🇺 Sovereign — navy institutional, tricolour + EU stars */
+[data-theme="sovereign"] {
+  --bg: #0b1633;
+  --paper: #ffffff;
+  --fg: #161616;
+  --muted: #c9d3ec;
+  --accent: #000091;    /* Bleu France */
+  --red: #e1000f;       /* Rouge Marianne */
+  --eu: #ffcc00;
+  --link: #000091;
+  --border: #dddddd;
+  --radius: 4px;
+}
+
+[data-theme="sovereign"] body {
+  background:
+    radial-gradient(circle at 85% 10%, rgba(255 204 0 / .12), transparent 35%),
+    var(--bg);
+  font: 400 1.05rem/1.7 "Public Sans", system-ui, sans-serif;
+}
+
+[data-theme="sovereign"] .card {
+  border-radius: 4px;
+  padding-top: calc(clamp(1.75rem, 5vw, 3.25rem) + 6px);
+  box-shadow: 0 20px 60px rgba(0 0 0 / .4);
+  overflow: hidden;
+}
+/* Tricolour band */
+[data-theme="sovereign"] .card::before {
+  content: "";
+  position: absolute; inset: 0 0 auto 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--accent) 0 33.3%, #fff 33.3% 66.6%, var(--red) 66.6%);
+}
+/* EU star ring */
+[data-theme="sovereign"] .card::after {
+  content: "★";
+  position: absolute; top: 1.5rem; right: 1.5rem;
+  font-size: .9rem;
+  color: transparent;
+  text-shadow:
+    0 -22px var(--eu), 11px -19px var(--eu), 19px -11px var(--eu), 22px 0 var(--eu),
+    19px 11px var(--eu), 11px 19px var(--eu), 0 22px var(--eu), -11px 19px var(--eu),
+    -19px 11px var(--eu), -22px 0 var(--eu), -19px -11px var(--eu), -11px -19px var(--eu);
+  transform: translate(-22px, 22px);
+  opacity: .9;
+}
+
+[data-theme="sovereign"] h1,
+[data-theme="sovereign"] h2 { color: var(--accent); font-weight: 800; }
+[data-theme="sovereign"] h1 { font-size: clamp(2rem, 5.5vw, 2.75rem); padding-right: 4rem; }
+[data-theme="sovereign"] h2 {
+  font-size: 1.3rem;
+  padding-left: .8rem;
+  border-left: 4px solid var(--red);
+}
+
+[data-theme="sovereign"] strong { color: var(--accent); }
+
+[data-theme="sovereign"] ul { gap: .5rem; }
+[data-theme="sovereign"] li {
+  padding: .6rem 1rem;
+  background: #f5f5fe;
+  border-left: 3px solid var(--accent);
+}
+
+[data-theme="sovereign"] a > img { border-radius: 2px; }
+[data-theme="sovereign"] footer { color: var(--muted); }
+[data-theme="sovereign"] #theme-select { background: var(--bg); color: #fff; border-color: #3a4a7a; }

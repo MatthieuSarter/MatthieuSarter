@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ description }}">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta name="theme-color" content="#0d1117">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧸</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;800&family=JetBrains+Mono:wght@400;800&family=IBM+Plex+Mono:wght@400;700&family=VT323&family=Public+Sans:wght@400;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="themes/dev.css">
+  <link rel="stylesheet" href="themes/teddy.css">
+  <link rel="stylesheet" href="themes/retro.css">
+  <link rel="stylesheet" href="themes/man.css">
+  <link rel="stylesheet" href="themes/yaml.css">
+  <link rel="stylesheet" href="themes/sovereign.css">
+  <script>
+    const THEMES = ["dev", "teddy", "retro", "man", "yaml", "sovereign"];
+    const saved = localStorage.getItem("theme");
+    document.documentElement.dataset.theme = THEMES.includes(saved)
+      ? saved
+      : THEMES[Math.floor(Math.random() * THEMES.length)];
+  </script>
+</head>
+<body>
+  <main class="card">
+    <article id="content">
+{{ content }}
+    </article>
+  </main>
+  <footer>
+    <select id="theme-select" aria-label="Theme">
+      <option value="dev">⌨️ Dev</option>
+      <option value="teddy">🧸 Teddy</option>
+      <option value="retro">📟 Retro</option>
+      <option value="man">📖 man(1)</option>
+      <option value="yaml">☸️ YAML</option>
+      <option value="sovereign">🇫🇷 Sovereign</option>
+    </select>
+  </footer>
+  <script>
+    const select = document.getElementById("theme-select");
+    select.value = document.documentElement.dataset.theme;
+    select.addEventListener("change", () => {
+      document.documentElement.dataset.theme = select.value;
+      localStorage.setItem("theme", select.value);
+    });
+  </script>
+</body>
+</html>

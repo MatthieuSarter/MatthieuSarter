@@ -1,0 +1,10 @@
+pages:
+  image: ghcr.io/astral-sh/uv:python3.12-bookworm-slim
+  script:
+    - uv run site/build.py --out public
+  artifacts:
+    paths:
+      - public
+  rules:
+    # The same content is mirrored to the profile project, where Pages must not run.
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PROJECT_NAME =~ /\.gitlab\.io$/

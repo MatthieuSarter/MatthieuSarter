@@ -1,0 +1,84 @@
+/* 📖 Man — Unix manual page, MATTHIEU(1) */
+[data-theme="man"] {
+  --bg: #121212;
+  --paper: #121212;
+  --fg: #d0d0d0;
+  --muted: #808080;
+  --accent: #ffffff;
+  --link: #5fd7ff;
+  --border: #444;
+  --radius: 0;
+}
+
+[data-theme="man"] body { font: 400 1rem/1.6 "IBM Plex Mono", ui-monospace, monospace; }
+
+[data-theme="man"] .card { padding-top: 1rem; }
+
+/* Header line: MATTHIEU(1)   User Commands   MATTHIEU(1) */
+[data-theme="man"] .card::before {
+  content: "MATTHIEU(1)";
+  display: block;
+  margin-bottom: 2rem;
+  text-align: left;
+}
+[data-theme="man"] .card::after {
+  content: "User Commands";
+  position: absolute; top: 1rem; left: 0; right: 0;
+  text-align: center;
+}
+[data-theme="man"] #content::before {
+  content: "MATTHIEU(1)";
+  position: absolute; top: 1rem; right: clamp(1.75rem, 5vw, 3.25rem);
+}
+
+/* Sections: bold uppercase flush-left, body indented */
+[data-theme="man"] #content { padding-left: 4ch; }
+
+[data-theme="man"] h1,
+[data-theme="man"] h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin: 1.5rem 0 .25rem -4ch;
+}
+
+/* h1 becomes "NAME" followed by "matthieu - <title>" */
+[data-theme="man"] h1 { font-size: 0; margin-top: 0; }
+[data-theme="man"] h1::before {
+  content: "NAME";
+  display: block;
+  font-size: 1rem;
+}
+[data-theme="man"] h1::after {
+  content: "matthieu - soft on the outside, pythonic on the inside";
+  display: block;
+  font-size: 1rem;
+  font-weight: 400;
+  text-transform: none;
+  margin: .25rem 0 0 4ch;
+}
+
+/* First paragraph gets a DESCRIPTION header */
+[data-theme="man"] h1 + p::before {
+  content: "DESCRIPTION";
+  display: block;
+  font-weight: 700;
+  margin: 1.5rem 0 .25rem -4ch;
+}
+
+[data-theme="man"] strong,
+[data-theme="man"] h1, [data-theme="man"] h2,
+[data-theme="man"] h1 + p::before { font-weight: 700; color: var(--accent); }
+[data-theme="man"] h1::after { color: var(--fg); }
+[data-theme="man"] li { padding-left: 2ch; }
+[data-theme="man"] li::before { content: "•"; position: absolute; left: 0; }
+[data-theme="man"] a { text-decoration: underline; }
+
+/* Last section becomes SEE ALSO */
+[data-theme="man"] h2:last-of-type { font-size: 0; }
+[data-theme="man"] h2:last-of-type::before { content: "SEE ALSO"; font-size: 1rem; }
+
+[data-theme="man"] a > img { filter: grayscale(1) contrast(1.2); border-radius: 0; }
+
+[data-theme="man"] footer { width: min(720px, 100%); display: flex; justify-content: space-between; color: var(--fg); }
+[data-theme="man"] footer::before { content: "matthieu.sarter.fr"; }

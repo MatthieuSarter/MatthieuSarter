@@ -1,0 +1,76 @@
+/* ☸️ YAML — the profile as a Kubernetes manifest */
+[data-theme="yaml"] {
+  --bg: #1e1e2e;
+  --paper: #181825;
+  --fg: #a6e3a1;       /* string values */
+  --muted: #6c7086;    /* comments */
+  --accent: #89b4fa;   /* keys */
+  --link: #f9e2af;
+  --border: #313244;
+  --radius: 4px;
+  --indent: 2ch;
+}
+
+[data-theme="yaml"] body { font: 400 .95rem/1.7 "JetBrains Mono", ui-monospace, monospace; }
+
+[data-theme="yaml"] .card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding-top: 3.25rem;
+}
+[data-theme="yaml"] .card::before {
+  content: "matthieu.yaml";
+  position: absolute; inset: 0 0 auto 0;
+  padding: .45rem 1rem;
+  font-size: .75rem;
+  color: var(--fg);
+  background: #11111b;
+  border-bottom: 2px solid var(--accent);
+  border-radius: 8px 8px 0 0;
+  width: max-content;
+}
+
+[data-theme="yaml"] #content::before {
+  content: "apiVersion: people/v1\A kind: Engineer\A metadata:\A   namespace: grenoble-fr\A   labels:\A     mood: cuddly\A spec:";
+  white-space: pre;
+  display: block;
+  color: var(--accent);
+  margin-bottom: .25rem;
+}
+
+[data-theme="yaml"] #content > * { margin-left: var(--indent); }
+
+[data-theme="yaml"] h1,
+[data-theme="yaml"] h2 {
+  font-size: inherit;
+  font-weight: 400;
+  margin-top: .25rem;
+  margin-bottom: .25rem;
+  color: var(--fg);
+}
+[data-theme="yaml"] h1::before { content: "name: "; color: var(--accent); }
+
+[data-theme="yaml"] h2 { color: var(--muted); }
+[data-theme="yaml"] h2::before { content: "# "; }
+[data-theme="yaml"] h2 + ul::before,
+[data-theme="yaml"] h2 + p::before { display: block; width: 100%; color: var(--accent); }
+[data-theme="yaml"] h2:first-of-type + ul::before { content: "skills:"; }
+[data-theme="yaml"] h2:last-of-type + p::before { content: "links:"; }
+
+[data-theme="yaml"] h1 + p { padding-left: var(--indent); }
+[data-theme="yaml"] h1 + p::before {
+  content: "bio: >";
+  display: block;
+  margin-left: calc(-1 * var(--indent));
+  color: var(--accent);
+}
+
+[data-theme="yaml"] strong { color: var(--accent); font-weight: 400; }
+
+[data-theme="yaml"] ul { gap: .1rem; }
+[data-theme="yaml"] li { padding-left: calc(var(--indent) + 2ch); }
+[data-theme="yaml"] li::before { content: "- "; color: var(--muted); position: absolute; left: var(--indent); }
+
+[data-theme="yaml"] h2 + p:has(> a > img) { padding-left: var(--indent); }
+
+[data-theme="yaml"] a > img { border-radius: 3px; }

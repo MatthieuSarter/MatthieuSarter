@@ -1,0 +1,83 @@
+---
+name: Synchronize repositories
+description: >
+  Mirrors this repository on every push (all branches, including main: there is no release flow here) and on manual
+  dispatch, to the profile repositories (MatthieuSarter/MatthieuSarter) and the Pages repositories
+  (matthieusarter.github.io / matthieusarter.gitlab.io) on GitHub.com and GitLab.com.
+  The shared sync workflow's github/gitlab inputs reuse this repository's name, which doesn't match any of the
+  targets, so each target is passed explicitly through target-repo-url.
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  check-leaks:
+    name: Check for secrets in the repository
+    uses: public/workflows/.forgejo/workflows/security/gitleaks.yaml@v13
+
+  sync-github-profile:
+    name: Synchronize GitHub profile
+    needs: [check-leaks]
+    uses: public/workflows/.forgejo/workflows/git/sync.yaml@v13
+    with:
+      target-repo-url: github.com/${{ vars.SYNC_GITHUB_USER }}/${{ vars.SYNC_GITHUB_USER }}.git
+      target-repo-user: token
+      name-prefix: "GitHub profile: "
+    secrets:
+      TARGET_TOKEN: ${{ secrets.SYNC_GITHUB_TOKEN }}
+
+  sync-github-pages:
+    name: Synchronize GitHub Pages
+    needs: [check-leaks]
+    uses: public/workflows/.forgejo/workflows/git/sync.yaml@v13
+    with:
+      target-repo-url: github.com/${{ vars.SYNC_GITHUB_USER }}/matthieusarter.github.io.git
+      target-repo-user: token
+      name-prefix: "GitHub Pages: "
+    secrets:
+      TARGET_TOKEN: ${{ secrets.SYNC_GITHUB_TOKEN }}
+
+  sync-gitlab-profile:
+    name: Synchronize GitLab profile
+    needs: [check-leaks]
+    uses: public/workflows/.forgejo/workflows/git/sync.yaml@v13
+    with:
+      target-repo-url: gitlab.com/${{ vars.SYNC_GITLAB_USER }}/${{ vars.SYNC_GITLAB_USER }}.git
+      target-repo-user: token
+      name-prefix: "GitLab profile: "
+    secrets:
+      TARGET_TOKEN: ${{ secrets.SYNC_GITLAB_TOKEN }}
+
+  sync-gitlab-pages:
+    name: Synchronize GitLab Pages
+    needs: [check-leaks]
+    uses: public/workflows/.forgejo/workflows/git/sync.yaml@v13
+    with:
+      target-repo-url: gitlab.com/${{ vars.SYNC_GITLAB_USER }}/matthieusarter.gitlab.io.git
+      target-repo-user: token
+      name-prefix: "GitLab Pages: "
+    secrets:
+      TARGET_TOKEN: ${{ secrets.SYNC_GITLAB_TOKEN }}
+
+  sync-forgejo-perso-profile:
+    name: Synchronize Forgejo personal profile
+    needs: [check-leaks]
+    uses: public/workflows/.forgejo/workflows/git/sync.yaml@v13
+    with:
+      target-repo-url: ${{ vars.FJ_HOST }}/${{ vars.FJ_USER }}/.profile.git
+      target-repo-user: token
+      name-prefix: "Forgejo personal profile: "
+    secrets:
+      TARGET_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+
+  sync-forgejo-org-profile:
+    name: Synchronize Forgejo organization profile
+    needs: [check-leaks]
+    uses: public/workflows/.forgejo/workflows/git/sync.yaml@v13
+    with:
+      target-repo-url: ${{ vars.FJ_HOST }}/MatthieuSarter/.profile.git
+      target-repo-user: token
+      name-prefix: "Forgejo organization profile: "
+    secrets:
+      TARGET_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+

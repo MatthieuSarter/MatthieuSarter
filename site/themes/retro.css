@@ -1,0 +1,56 @@
+/* 📟 Retro — green phosphor CRT */
+[data-theme="retro"] {
+  --bg: #050a05;
+  --paper: transparent;
+  --fg: #6dff8a;
+  --muted: #2f8a43;
+  --accent: #b6ffc4;
+  --link: #b6ffc4;
+  --border: #2f8a43;
+  --radius: 0;
+}
+
+[data-theme="retro"] body {
+  background: radial-gradient(ellipse at center, #0b1a0d 0%, var(--bg) 75%);
+  font: 400 1.35rem/1.45 "VT323", ui-monospace, monospace;
+  text-shadow: 0 0 4px rgba(109 255 138 / .55), 0 0 12px rgba(109 255 138 / .25);
+}
+
+/* Scanlines + vignette */
+[data-theme="retro"] body::after {
+  content: "";
+  position: fixed; inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(to bottom, rgba(0 0 0 / .28) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at center, transparent 60%, rgba(0 0 0 / .6));
+}
+
+[data-theme="retro"] .card { padding-top: 0; }
+[data-theme="retro"] .card::before {
+  content: "user@grenoble:~$ cat README.md";
+  display: block;
+  margin-bottom: 1.25rem;
+  color: var(--muted);
+}
+
+[data-theme="retro"] h1,
+[data-theme="retro"] h2 { font-weight: 400; text-transform: uppercase; color: var(--accent); }
+[data-theme="retro"] h1 { font-size: clamp(2rem, 6vw, 2.8rem); }
+[data-theme="retro"] h1::after {
+  content: "█";
+  margin-left: .2em;
+  animation: retro-blink 1s steps(1) infinite;
+}
+[data-theme="retro"] h2 { font-size: 1.6rem; }
+[data-theme="retro"] h2::before { content: "> "; }
+
+@keyframes retro-blink { 50% { opacity: 0; } }
+
+[data-theme="retro"] strong { color: var(--accent); font-weight: 400; }
+[data-theme="retro"] ul { gap: .3rem; }
+[data-theme="retro"] li { padding-left: 1.5rem; }
+[data-theme="retro"] li::before { content: "*"; position: absolute; left: 0; }
+
+[data-theme="retro"] a > img { filter: grayscale(1) sepia(1) hue-rotate(70deg) saturate(4) brightness(.9); }
+[data-theme="retro"] #theme-select { background: var(--bg); text-shadow: inherit; }
